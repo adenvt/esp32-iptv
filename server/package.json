@@ -1,6 +1,6 @@
 {
   "name": "esp32-iptv-server",
-  "packageManager": "yarn@4.18.0",
+  "packageManager": "yarn@4.19.0",
   "private": true,
   "type": "module",
   "scripts": {
