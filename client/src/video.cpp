@@ -1,7 +1,7 @@
 #include "video.h"
 
 Video::Video()
-    : queue(new Queue(3)), drawTask(new TaskHandle_t()), tft(new TFT_eSPI()), jpeg(new JPEGDEC())
+    : drawTask(new TaskHandle_t()), jpeg(new JPEGDEC()), display(new LGFX_TEmbed()), queue(new Queue(3))
 {
 }
 
@@ -9,14 +9,14 @@ Video::~Video()
 {
   delete this->queue;
   delete this->drawTask;
-  delete this->tft;
+  delete this->display;
 }
 
 int Video::drawImage(JPEGDRAW *img)
 {
   Video *self = (Video *)img->pUser;
 
-  self->tft->pushImage(img->x, img->y, img->iWidth, img->iHeight, img->pPixels);
+  self->display->pushImage(img->x, img->y, img->iWidth, img->iHeight, reinterpret_cast<const lgfx::swap565_t*>(img->pPixels));
 
   return 1;
 }
@@ -68,9 +68,10 @@ void Video::begin()
 
   this->queue->clear();
 
-  this->tft->begin();
-  this->tft->setRotation(3);
-  this->tft->fillScreen(TFT_BLACK);
+  this->display->init();
+  this->display->setRotation(3);
+  this->display->setBrightness(255);
+  this->display->fillScreen(TFT_BLACK);
 }
 
 void Video::loop()

@@ -24,7 +24,7 @@ Do not commit real Wi-Fi credentials or private stream URLs.
 
 ## Build and upload
 
-The firmware targets the `lilygo-t-display-s3` board and uses the `dev` environment by default. From this directory:
+The firmware uses the `espressif32@9.0.0` platform with the `lilygo-t-display-s3` board alias and the `dev` environment by default. Display output is handled by LovyanGFX for the T-Embed ST7789 panel. From this directory:
 
 ```bash
 pio run -e dev
@@ -48,6 +48,7 @@ pio device monitor -b 115200
 
 - `src/main.cpp` — Wi-Fi connection and stream loop.
 - `src/player.*` — Audio/video playback orchestration.
-- `src/audio.*` — Audio playback.
-- `src/video.*` — Video decoding and display.
+- `src/audio.*` — Audio playback using ESP_I2S.
+- `src/video.*` — JPEG video decoding and display drawing.
+- `src/lgfx_config.h` — LovyanGFX T-Embed panel, SPI bus, and backlight configuration.
 - `src/pin_config.h` — Hardware pins and local configuration.

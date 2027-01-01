@@ -46,7 +46,7 @@ pio run -e release
 pio run -e release -t upload
 ```
 
-The firmware targets the `lilygo-t-display-s3` board and uses the `dev` environment by default. Configure Wi-Fi credentials and the server LAN URL in `client/src/pin_config.h`. The ESP32 cannot reach a server through `localhost`; use the host machine's LAN address.
+The firmware uses the `espressif32@9.0.0` platform with the `lilygo-t-display-s3` board alias and uses the `dev` environment by default. Configure Wi-Fi credentials and the server LAN URL in `client/src/pin_config.h`. The ESP32 cannot reach a server through `localhost`; use the host machine's LAN address.
 
 ## Validation
 
@@ -64,7 +64,9 @@ Before finishing firmware changes, run the relevant PlatformIO build, preferably
 
 - The server's stream endpoints are in `server/server/api/stream/`.
 - Server-side stream and media processing helpers are in `server/server/utils/` and `server/utils/`.
-- Firmware playback is coordinated by `client/src/player.*`, with decoding and rendering split across the audio and video modules.
+- Firmware playback is coordinated by `client/src/player.*`, with JPEG decoding in `client/src/video.*` and audio playback in `client/src/audio.*`.
+- The T-Embed display is driven through LovyanGFX; its ST7789 panel, SPI2 bus, and backlight settings are in `client/src/lgfx_config.h`.
+- Audio output uses the Arduino `ESP_I2S` (`I2SClass`) API in `client/src/audio.*`.
 - `LIVESTREAM` is enabled in `client/src/pin_config.h`; it selects chunked stream handling for the live server endpoint.
 
 ## Common Workflows

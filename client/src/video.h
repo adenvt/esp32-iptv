@@ -3,11 +3,9 @@
 #ifndef Video_h
 #define Video_h
 
-// #define USER_SETUP_LOADED
-
 #include <Arduino.h>
 #include "JPEGDEC.h"
-#include "TFT_eSPI.h"
+#include "lgfx_config.h"
 #include "queue.h"
 #include "pin_config.h"
 
@@ -17,7 +15,7 @@ protected:
   TaskHandle_t *drawTask;
 
   JPEGDEC *jpeg;
-  TFT_eSPI *tft;
+  LGFX_TEmbed *display;
 
   uint8_t *data = NULL;
   size_t size = 0;

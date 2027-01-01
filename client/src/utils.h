@@ -4,7 +4,6 @@
 #define Utils_h
 
 #include <Arduino.h>
-#include "driver/i2s.h"
 
 static uint32_t readUint32LE(uint8_t *data, size_t offset = 0)
 {
